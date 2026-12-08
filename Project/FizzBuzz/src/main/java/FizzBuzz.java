@@ -1,4 +1,4 @@
-public class FizzBuzz {
+	public class FizzBuzz {
     public static String convert(int number) {
         if (number % 3 == 0 && number % 5 == 0) {
             return "FizzBuzz";
@@ -9,6 +9,6 @@ public class FizzBuzz {
         if (number % 5 == 0) {
             return "Buzz";
         }
-        return "";
+        return String.valueOf(number);
     }
 }
