@@ -8,4 +8,9 @@ public class FizzBuzzTest {
     void shouldReturnFizzWhenNumberIsDivisibleBy3() {
         assertEquals("Fizz", FizzBuzz.convert(3));
     }
+    // Test Buzz if input = 5
+     @Test
+    void shouldReturnBuzzWhenNumberIsDivisibleBy5() {
+        assertEquals("Buzz", FizzBuzz.convert(5));
+    }
 }
