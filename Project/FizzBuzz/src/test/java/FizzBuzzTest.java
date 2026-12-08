@@ -1,6 +1,11 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
 public class FizzBuzzTest {
 
     // Test Fizz if input = 3
@@ -39,5 +44,35 @@ public class FizzBuzzTest {
         assertEquals("Buzz", FizzBuzz.convert(10));
         assertEquals("Buzz", FizzBuzz.convert(100));
         assertEquals("FizzBuzz", FizzBuzz.convert(90));
+    }
+
+    // Test printing FizzBuzz output from 1 to 100
+    @Test
+    void shouldPrintFizzBuzzFrom1To100() {
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStream, true, StandardCharsets.UTF_8));
+        try {
+            FizzBuzz.main(new String[] {});
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        List<String> lines = outputStream.toString(StandardCharsets.UTF_8).lines().toList();
+        assertEquals(100, lines.size(), "Output should contain exactly 100 lines");
+
+        for (int i = 1; i <= 100; i++) {
+            String expected;
+            if (i % 15 == 0) {
+                expected = "FizzBuzz";
+            } else if (i % 3 == 0) {
+                expected = "Fizz";
+            } else if (i % 5 == 0) {
+                expected = "Buzz";
+            } else {
+                expected = String.valueOf(i);
+            }
+            assertEquals(expected, lines.get(i - 1), "Line " + i + " should be " + expected);
+        }
     }
 }
