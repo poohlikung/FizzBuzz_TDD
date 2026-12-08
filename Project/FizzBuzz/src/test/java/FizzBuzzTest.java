@@ -20,4 +20,14 @@ public class FizzBuzzTest {
     void shouldReturnFizzBuzzWhenNumberIsDivisibleBy3And5() {
         assertEquals("FizzBuzz", FizzBuzz.convert(15));
     }
+
+    // Test normal number (not divisible by 3 or 5)
+    @Test
+    void shouldReturnNumberAsStringWhenNotDivisibleBy3Or5() {
+        assertEquals("1", FizzBuzz.convert(1));
+        assertEquals("2", FizzBuzz.convert(2));
+        assertEquals("4", FizzBuzz.convert(4));
+        assertEquals("7", FizzBuzz.convert(7));
+        assertEquals("98", FizzBuzz.convert(98));
+    }
 }
