@@ -30,4 +30,14 @@ public class FizzBuzzTest {
         assertEquals("7", FizzBuzz.convert(7));
         assertEquals("98", FizzBuzz.convert(98));
     }
+
+    // Test other multiples and boundary values in range 1-100
+    @Test
+    void shouldHandleOtherMultiplesAndBoundariesUpTo100() {
+        assertEquals("Fizz", FizzBuzz.convert(6));
+        assertEquals("Fizz", FizzBuzz.convert(99));
+        assertEquals("Buzz", FizzBuzz.convert(10));
+        assertEquals("Buzz", FizzBuzz.convert(100));
+        assertEquals("FizzBuzz", FizzBuzz.convert(90));
+    }
 }
