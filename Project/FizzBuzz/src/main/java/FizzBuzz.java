@@ -11,4 +11,7 @@
         }
         return String.valueOf(number);
     }
+
+    public static void main(String[] args) {
+    }
 }
