@@ -1,20 +1,20 @@
-public class FizzBuzz {
-    private static final int FIZZ_DIVISOR = 3;
-    private static final int BUZZ_DIVISOR = 5;
-    private static final String FIZZ = "Fizz";
-    private static final String BUZZ = "Buzz";
-
+	public class FizzBuzz {
     public static String convert(int number) {
-        if (isDivisibleBy(number, FIZZ_DIVISOR)) {
-            return FIZZ;
+        if (number % 3 == 0 && number % 5 == 0) {
+            return "FizzBuzz";
         }
-        if (isDivisibleBy(number, BUZZ_DIVISOR)) {
-            return BUZZ;
+        if (number % 3 == 0) {
+            return "Fizz";
         }
-        return "";
+        if (number % 5 == 0) {
+            return "Buzz";
+        }
+        return String.valueOf(number);
     }
 
-    private static boolean isDivisibleBy(int number, int divisor) {
-        return number % divisor == 0;
+    public static void main(String[] args) {
+    for (int number = 1; number <= 100; number++) {
+        System.out.println(convert(number));
     }
+}
 }
